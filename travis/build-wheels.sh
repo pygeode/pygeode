@@ -48,7 +48,7 @@ export MATPLOTLIBRC=$PWD
 
 for PYBIN in /opt/python/cp39*/bin; do
     # Install the dependencies needed for running the tests.
-    "${PYBIN}/pip" install -r /io/test-requirements.txt --prefer-binary
+    "${PYBIN}/pip" install -r /io/test-requirements.txt "numpy<2" --prefer-binary
     # Install the PyGeode wheel that was created in an earlier stage above.
     "${PYBIN}/pip" install pygeode --no-index --no-deps -f /io/wheelhouse
     "${PYBIN}/pip" install pygeode
