@@ -1,3 +1,22 @@
+1.4.2 - 2026/12/06
+  - Improved error reporting in concat and ensemble.
+  - More flexible check for axis equivalence.
+  - Fixed reading of global attributes in netCDF4.
+  - Improved cmap functionality (contributed by Richard Zhuang).
+  - Fixed grid labeling logic in Python 3.
+  - Fixed some top-level syntax errors when loading plugins.
+  - Changed __cmp__ methods to __eq__.
+  - Fix some unicode issues with netCDF4.
+  - Cleaned up old opendap server code (no longer supported).
+  - Implemented tree structure for string representation of Var.
+  - Added some sample Jupyter notebooks to the repository (contributed by
+    Alison Ming).
+  - Added Var.map to apply an arbitrary function element-wise.
+  - Some plotting bug fixes.
+  - Fixed bugs with conda build.
+  - Update builds for Pythons 3.9 .. 3.15
+  - Compatibility with numpy 2.x (only for Python 3.10 and above).
+
 1.4.1 - 2022/01/25
   - Added new regex for recognizing ISO8601 format time and date strings when
     specifying times; one can also customize this in the pygrc config file.

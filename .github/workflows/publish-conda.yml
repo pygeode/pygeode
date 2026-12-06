@@ -5,8 +5,8 @@ on:
   release:
 
 env:
-  VERSION: 1.4.2a3
-  VERSION_TAG: 1.4.2-alpha3
+  VERSION: 1.4.2
+  VERSION_TAG: 1.4.2
 
 jobs:
   build-conda-packages:
