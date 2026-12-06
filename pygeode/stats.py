@@ -681,8 +681,8 @@ def difference(X, Y, axes=None, alpha=0.05, Nx_fac = None, Ny_fac = None, output
   ixaxes = [X.whichaxis(n) for n in axes if X.hasaxis(n)]
   iyaxes = [Y.whichaxis(n) for n in axes if Y.hasaxis(n)]
 
-  Nx = np.product([len(X.axes[i]) for i in ixaxes])
-  Ny = np.product([len(Y.axes[i]) for i in iyaxes])
+  Nx = np.prod([len(X.axes[i]) for i in ixaxes])
+  Ny = np.prod([len(Y.axes[i]) for i in iyaxes])
   assert Nx > 1, '%s has only one element along the reduction axes' % X.name
   assert Ny > 1, '%s has only one element along the reduction axes' % Y.name
 
@@ -891,10 +891,10 @@ def paired_difference(X, Y, axes=None, alpha=0.05, N_fac = None, output='d,p,ci'
   oview = View(oaxes) 
 
   ixaxes = [X.whichaxis(n) for n in axes if X.hasaxis(n)]
-  Nx = np.product([len(X.axes[i]) for i in ixaxes])
+  Nx = np.prod([len(X.axes[i]) for i in ixaxes])
 
   iyaxes = [Y.whichaxis(n) for n in axes if Y.hasaxis(n)]
-  Ny = np.product([len(Y.axes[i]) for i in iyaxes])
+  Ny = np.prod([len(Y.axes[i]) for i in iyaxes])
 
   assert ixaxes == iyaxes and Nx == Ny, 'For the paired difference test, X and Y must have the same size along the reduction axes.'
   
@@ -1048,7 +1048,7 @@ def isnonzero(X, axes=None, alpha=0.05, N_fac = None, output='m,p', pbar=None):
   oaxes = [a for i, a in enumerate(X.axes) if i not in riaxes]
   oview = View(oaxes) 
 
-  N = np.product([len(X.axes[i]) for i in riaxes])
+  N = np.prod([len(X.axes[i]) for i in riaxes])
 
   if pbar is None:
     from pygeode.progress import PBar

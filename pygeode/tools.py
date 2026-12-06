@@ -478,10 +478,10 @@ def partial_sum (arr, sl, bigout, bigcount, iaxis, outmap):
 
 #  assert arr.dtype.name == out.dtype.name  # handled in new definition of out??
   assert count.dtype.name == outmap.dtype.name == 'int32', '? %s %s'%(count.dtype,outmap.dtype)
-  nx = int(np.product(arr.shape[:iaxis]))
+  nx = int(np.prod(arr.shape[:iaxis]))
   nin = arr.shape[iaxis]
   nout = out.shape[iaxis]
-  ny = int(np.product(arr.shape[iaxis+1:]))
+  ny = int(np.prod(arr.shape[iaxis+1:]))
   func = getattr(libmisc,'partial_sum_'+arr.dtype.name)
   func (nx, nin, nout, ny, arr, out, count, outmap)
 
@@ -510,10 +510,10 @@ def partial_nan_sum (arr, sl, bigout, bigcount, iaxis, outmap):
 
 #  assert arr.dtype.name == out.dtype.name  # handled in new definition of out??
   assert count.dtype.name == outmap.dtype.name == 'int32', '? %s %s'%(count.dtype,outmap.dtype)
-  nx = int(np.product(arr.shape[:iaxis]))
+  nx = int(np.prod(arr.shape[:iaxis]))
   nin = arr.shape[iaxis]
   nout = out.shape[iaxis]
-  ny = int(np.product(arr.shape[iaxis+1:]))
+  ny = int(np.prod(arr.shape[iaxis+1:]))
   func = getattr(libmisc,'partial_nan_sum_'+arr.dtype.name)
   func (nx, nin, nout, ny, arr, out, count, outmap)
 

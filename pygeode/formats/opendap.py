@@ -743,7 +743,7 @@ def load_array (url):
 
 
   # Load the data
-  size = int(np.product(shape))
+  size = int(np.prod(shape))
   assert size > 0
 
   length, length2 = struct.unpack('!2l', xdr[:8])

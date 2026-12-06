@@ -56,7 +56,7 @@ class ReducedVar(Var):
     # Check for degenerate reductions (ill-defined)
     for i,n in enumerate(N):
       if n == 0:  raise ValueError("Can't do a reduction over axis '%s' - length is 0."%axes[i].name)
-    N = int(np.product(N))
+    N = int(np.prod(N))
     self.N =  N # number of values to reduce over
     self.var = var
     self.indices = tuple(indices)
