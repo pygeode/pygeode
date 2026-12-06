@@ -358,7 +358,7 @@ class Axis(Var):
   # {{{
     import numpy as np
 
-    values = np.array(self.values[slices], ndmin=1, copy=False)
+    values = np.atleast_1d(self.values[slices])
 
     # Check if we even need to do any slicing
     if len(values) == len(self.values) and np.all(values==self.values): return self
