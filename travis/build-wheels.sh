@@ -2,24 +2,36 @@
 set -e -x
 
 # Install a system package required by our library
-yum install -y atlas-devel lapack-devel gsl-devel netcdf
+yum install -v -y atlas-devel lapack-devel gsl-devel netcdf
 
 # Compile wheels
-for PYBIN in /opt/python/cp3[56]*/bin; do
-    "${PYBIN}/pip" install -r /io/dev-requirements.txt
-    "${PYBIN}/pip" wheel --no-deps /io/ -w wheelhouse/
-done
-for PYBIN in /opt/python/cp37*/bin; do
-    "${PYBIN}/pip" install -r /io/dev-requirements-3.7.txt
-    "${PYBIN}/pip" wheel --no-deps /io/ -w wheelhouse/
-done
-for PYBIN in /opt/python/cp38*/bin; do
-    "${PYBIN}/pip" install -r /io/dev-requirements-3.8.txt
-    "${PYBIN}/pip" wheel --no-deps /io/ -w wheelhouse/
-done
 for PYBIN in /opt/python/cp39*/bin; do
     "${PYBIN}/pip" install -r /io/dev-requirements-3.9.txt
-    "${PYBIN}/pip" wheel --no-deps /io/ -w wheelhouse/
+    "${PYBIN}/pip" wheel --no-deps --no-build-isolation /io/ -w wheelhouse/
+done
+for PYBIN in /opt/python/cp310*/bin; do
+    "${PYBIN}/pip" install -r /io/dev-requirements-3.10.txt
+    "${PYBIN}/pip" wheel --no-deps --no-build-isolation /io/ -w wheelhouse/
+done
+for PYBIN in /opt/python/cp311*/bin; do
+    "${PYBIN}/pip" install -r /io/dev-requirements-3.11.txt
+    "${PYBIN}/pip" wheel --no-deps --no-build-isolation /io/ -w wheelhouse/
+done
+for PYBIN in /opt/python/cp312*/bin; do
+    "${PYBIN}/pip" install -r /io/dev-requirements-3.12.txt
+    "${PYBIN}/pip" wheel --no-deps --no-build-isolation /io/ -w wheelhouse/
+done
+for PYBIN in /opt/python/cp313*/bin; do
+    "${PYBIN}/pip" install -r /io/dev-requirements-3.13.txt
+    "${PYBIN}/pip" wheel --no-deps --no-build-isolation /io/ -w wheelhouse/
+done
+for PYBIN in /opt/python/cp314*/bin; do
+    "${PYBIN}/pip" install -r /io/dev-requirements-3.14.txt
+    "${PYBIN}/pip" wheel --no-deps --no-build-isolation /io/ -w wheelhouse/
+done
+for PYBIN in /opt/python/cp315*/bin; do
+    "${PYBIN}/pip" install -r /io/dev-requirements-3.15.txt
+    "${PYBIN}/pip" wheel --no-deps --no-build-isolation /io/ -w wheelhouse/
 done
 
 # Bundle external shared libraries into the wheels
@@ -33,11 +45,12 @@ done
 # libtk8.5.so.
 echo "backend : Agg" > matplotlibrc
 export MATPLOTLIBRC=$PWD
-for PYBIN in /opt/python/cp3[5-9]*/bin; do
+for PYBIN in /opt/python/cp3{9,1[0-5]}*/bin; do
     # Install the dependencies needed for running the tests.
     "${PYBIN}/pip" install --upgrade -r /io/test-requirements.txt --prefer-binary
     # Install the PyGeode wheel that was created in an earlier stage above.
-    "${PYBIN}/pip" install pygeode --no-index -f /io/wheelhouse
+    "${PYBIN}/pip" install pygeode --no-index --no-deps -f /io/wheelhouse
+    "${PYBIN}/pip" install pygeode --only-deps
     # Run the unit tests and regression tests.
     (cd "/io/tests"; "${PYBIN}/nosetests")
     (cd "/io/tests/issues"; "${PYBIN}/nosetests")

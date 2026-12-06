@@ -1,2 +1,0 @@
-nose
-numpy<1.18

@@ -27,7 +27,7 @@ jobs:
          CIBW_BEFORE_BUILD: >-
            pip install numpy scipy matplotlib netcdf4 progressbar2
          CIBW_BUILD: >-
-           cp3{8,9,10,11}-manylinux_x86_64
+           cp3{9,10,11,12,13,14,15}-manylinux_x86_64
          #CIBW_SKIP: >-
            #cp312-*
            #pp*
