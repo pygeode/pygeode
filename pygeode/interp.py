@@ -155,7 +155,7 @@ class Interp (Var):
 
       if len(inview.shape) > 1:
         idx_ar = np.unravel_index(int(str(e)[i+9:-1]), inview.shape[:-1])
-        loc = ['%s: %s' % (ax.name, ax.formatvalue(ax[j])) for ax, j in zip(inview.subaxes()[:-1], idx_ar)]
+        loc = ['%s: %s' % (ax.name, ax.formatvalue(ax[int(j)])) for ax, j in zip(inview.subaxes()[:-1], idx_ar)]
         msg = '. Interpolation error at (' + '; '.join(loc) + ').'
       else:
         msg = '.'
