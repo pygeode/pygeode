@@ -45,7 +45,19 @@ done
 # libtk8.5.so.
 echo "backend : Agg" > matplotlibrc
 export MATPLOTLIBRC=$PWD
-for PYBIN in /opt/python/cp3{9,1[0-5]}*/bin; do
+
+for PYBIN in /opt/python/cp39*/bin; do
+    # Install the dependencies needed for running the tests.
+    "${PYBIN}/pip" install -r /io/test-requirements.txt --prefer-binary
+    # Install the PyGeode wheel that was created in an earlier stage above.
+    "${PYBIN}/pip" install pygeode --no-index --no-deps -f /io/wheelhouse
+    "${PYBIN}/pip" install pygeode
+    # Run the unit tests and regression tests.
+    (cd "/io/tests"; "${PYBIN}/nosetests")
+    (cd "/io/tests/issues"; "${PYBIN}/nosetests")
+done
+
+for PYBIN in /opt/python/cp31[0-5]*/bin; do
     # Install the dependencies needed for running the tests.
     "${PYBIN}/pip" install --upgrade -r /io/test-requirements.txt --prefer-binary
     # Install the PyGeode wheel that was created in an earlier stage above.

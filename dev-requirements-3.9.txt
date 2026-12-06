@@ -1,3 +1,2 @@
-#numpy<1.20
-numpy<2.1
+numpy<1.20
 setuptools
